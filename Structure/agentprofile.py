@@ -31,10 +31,13 @@ def create_agents(n_agents, alpha_mode = 'fixed', fixed_alpha = 0.10, mu_mode = 
 
     for agent in agents:
 
-        alpha = fixed_alpha if alpha_mode=='fixed' else float(np.random.uniform(0,1))
+        random_alpha = float(np.random.uniform(0,1))
+        random_mu = float(np.random.uniform(0, 1))
+
         mapping_key = int(np.random.choice(list(mapping_dict.keys())))
 
-        mu = fixed_mu if mu_mode == 'fixed' else float(np.random.uniform(0, 1))
+        alpha = fixed_alpha if alpha_mode=='fixed' else random_alpha
+        mu = fixed_mu if mu_mode == 'fixed' else random_mu
         
         personality_dict[agent] = {
             'Mu': mu,
