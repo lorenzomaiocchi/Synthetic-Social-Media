@@ -27,6 +27,7 @@ from structure import (
     ideology_snap,
     SavefileFunction,
     ComputeInitAdjecency,
+    calibrate_alpha
 )
 
 
@@ -39,6 +40,12 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = PROJECT_ROOT / "Test" / "Data" / "SPINOSDATA" / "textdata.csv"
 
 tweets = pd.read_csv(DATA_PATH)["content"].to_list()
+
+REFERENCE_FILES = {
+    "Qwen/Qwen2.5-3B-Instruct": "qwen_reference_distances.npy",
+    "meta-llama/Llama-3.2-3B-Instruct": "ollama_reference_distances.npy"
+}
+
 
 
 # ============================================================
@@ -182,6 +189,14 @@ def run_simulation(n_agents, steps, seed, output_dir, model_name="Qwen/Qwen2.5-3
     mu_mode=mu_mode,
     fixed_mu=fixed_mu
     )
+
+    reference_distances = np.load(
+    PROJECT_ROOT / "Analysis" / "Data" /
+    REFERENCE_FILES[model_name]
+)
+
+    agents = calibrate_alpha(agents, reference_distances)
+
 
     agent_names = list(agents.keys())
     N = len(agent_names)

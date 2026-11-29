@@ -216,3 +216,16 @@ def ComputeInitAdjecency(agents) -> np.array:
 
     return initial_adjacency
 
+
+
+
+def calibrate_alpha(agents, reference_distances):
+
+    alphas = np.array([agent["Alpha"] for agent in agents.values()])
+
+    effective_alphas = np.quantile(reference_distances, alphas)
+
+    for agent, alpha_eff in zip(agents.values(), effective_alphas):
+        agent["Effective_Alpha"] = float(alpha_eff)
+
+    return agents
