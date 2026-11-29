@@ -393,10 +393,11 @@ def run_simulation(n_agents, steps, seed, output_dir, model_name="Qwen/Qwen2.5-3
             "agent_alphas": {agent: float(data['Alpha']) for agent, data in agents.items()},
             "mu_mode": mu_mode,
             "fixed_mu": fixed_mu if mu_mode == "fixed" else None,
-            "agent_mus": {agent: float(data["Mu"]) for agent, data in agents.items()
-}
+            "agent_mus": {agent: float(data["Mu"]) for agent, data in agents.items()},
+            'agent_effective_alpha': {agent: float(data['Effective_Alpha']) for agent,data in agents.items()},
+            'reference_file': REFERENCE_FILES[model_name]
             
-            },
+},
         "config.json",
         path=output_dir,
         
