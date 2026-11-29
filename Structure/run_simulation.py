@@ -42,8 +42,8 @@ DATA_PATH = PROJECT_ROOT / "Test" / "Data" / "SPINOSDATA" / "textdata.csv"
 tweets = pd.read_csv(DATA_PATH)["content"].to_list()
 
 REFERENCE_FILES = {
-    "Qwen/Qwen2.5-3B-Instruct": "qwen_reference_distances.npy",
-    "meta-llama/Llama-3.2-3B-Instruct": "ollama_reference_distances.npy"
+    "Qwen/Qwen2.5-3B-Instruct": "qwen_reference_differences.npy",
+    "meta-llama/Llama-3.2-3B-Instruct": "ollama_reference_differences.npy"
 }
 
 
