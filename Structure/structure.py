@@ -83,7 +83,7 @@ def opinion_matrix(opinions, t):
 
 def Adjacency_Matrix(differenceMatrix, agents):
 
-    alpha =  np.array([agent['Alpha'] for agent in agents.values()])[:, None]
+    alpha =  np.array([agent['Effective_Alpha'] for agent in agents.values()])[:, None]
 
 
     connections = np.where(differenceMatrix < alpha, 1 , 0 )
