@@ -135,7 +135,7 @@ def CommentCreation(agents,posts, tokenizer, model):
             **data,
             max_new_tokens=70,
             do_sample=True,
-            temperature=0.8,
+            temperature=1.2,
             top_p=0.9,
             pad_token_id=tokenizer.eos_token_id
     )
