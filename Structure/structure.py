@@ -129,6 +129,26 @@ def FollowIdeology(agents):
 
     return followIdeology
 
+def socialReinforcement(agents, adjecency):
+
+    N = len(agents)
+
+    fol = adjecency.sum(axis = 1) / (N - 1)
+    unf = 1 - fol
+
+    direction = np.sign(np.array([agents[i]['Ideology'] for i in agents.keys()]) - 5.5 )
+    net = fol - unf 
+
+    d = direction*np.sign(net)
+
+
+
+    for i,a in enumerate(agents):
+        agents[a]['Ideology'] = int(np.clip(agents[a]['Ideology'] + d[i], 1,10))
+
+    return agents
+
+
 
 def MeanUpdating(agents):
 
