@@ -111,24 +111,6 @@ def update_followers(agents, adjacency):
 
 
 
-
-def FollowIdeology(agents):
-
-    followIdeology = {}
-
-    for a in agents.keys():
-        followers = agents[a]['follow']
-
-        if len(followers) > 0: 
-            ideology = [agents[Id]['Ideology'] for Id in followers]
-
-            followIdeology[a] = np.mean(ideology)
-
-        else:
-            followIdeology[a] = agents[a]['Ideology']
-
-    return followIdeology
-
 def socialReinforcement(agents, adjecency):
 
     N = len(agents)
@@ -148,28 +130,6 @@ def socialReinforcement(agents, adjecency):
 
     return agents
 
-
-
-def MeanUpdating(agents):
-
-    idarray = FollowIdeology(agents)
-    new_ideologies = {}
-
-    for a in agents.keys():
-
-        u = float(agents[a]['Mu'])
-        Id_agent = agents[a]['Ideology']
-        
-        fl_mean = idarray[a]
-
-        new = ((1 - u) * Id_agent) + (u * fl_mean)
-
-        new_ideologies[a] = np.clip(new, 1,10)
-
-    for a, new in new_ideologies.items():
-        agents[a]['Ideology'] = float(new)
-
-    return agents
 
 def update_positioning(agents):
 
