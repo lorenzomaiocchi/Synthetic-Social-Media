@@ -119,9 +119,12 @@ def socialReinforcement(agents, adjecency):
     unf = 1 - fol
 
     direction = np.sign(np.array([agents[i]['Ideology'] for i in agents.keys()]) - 5.5 )
-    net = fol - unf 
+    net = fol - unf
 
-    d = direction*np.sign(net)
+    mu = np.array([agents[a]['Mu'] for a in agents.keys()])
+    switch_prob = np.random.random(N) < mu*np.abs(net)
+
+    d = switch_prob*direction*np.sign(net)
 
 
 
