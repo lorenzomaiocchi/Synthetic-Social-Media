@@ -22,7 +22,7 @@ from structure import (
     opinion_matrix,
     Adjacency_Matrix,
     update_followers,
-    MeanUpdating,
+    socialReinforcement,
     update_positioning,
     ideology_snap,
     SavefileFunction,
@@ -309,7 +309,7 @@ def run_simulation(n_agents, steps, seed, output_dir, model_name="Qwen/Qwen2.5-3
         )
 
         # Update latent ideologies
-        agents = MeanUpdating(agents)
+        agents = socialReinforcement(agents, adjacency_matrix)
         agents = update_positioning(agents)
 
         # Record updated ideologies
