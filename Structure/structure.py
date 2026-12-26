@@ -115,7 +115,7 @@ def socialReinforcement(agents, adjecency):
 
     N = len(agents)
 
-    fol = adjecency.sum(axis = 1) / (N - 1)
+    fol = adjecency.sum(axis = 0) / (N - 1)
     unf = 1 - fol
 
     direction = np.sign(np.array([agents[i]['Ideology'] for i in agents.keys()]) - 5.5 )
